@@ -1,0 +1,9 @@
+quarkus:
+  micrometer:
+    registry-enabled-default: false
+
+app:
+  kafka:
+    concurrency:
+      gru-balance: 3
+      default: 1

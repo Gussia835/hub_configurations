@@ -1,0 +1,28 @@
+quarkus:
+  datasource:
+    db-kind: postgresql
+    jdbc:
+      url: ${postgres.url:jdbc:postgresql://postgres_db:5432/itone_db}
+      username: ${postgres.username:itone_user}
+      password: ${postgres.password:postgres}
+  hibernate-orm:
+    database:
+      generation: none
+    dialect: org.hibernate.dialect.PostgreSQLDialect
+    unsupported-properties:
+      "hibernate.default_schema": ACC_APP_DISPATCHER
+  liquibase:
+    migrate-at-start: true
+    change-log: db/changelog/changelog-master.yaml
+    default-schema: ACC_APP_DISPATCHER
+    liquibase-schema: ACC_APP_DISPATCHER
+  log:
+    file:
+      enabled: true
+      path: /work/logs/app-dispatcher.log
+      level: INFO
+      format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{2.}] (%t) %s%e%n"
+      rotation:
+        file-suffix: .yyyy-MM-dd
+        max-file-size: 10M
+        max-backup-index: 5

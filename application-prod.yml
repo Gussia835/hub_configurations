@@ -1,0 +1,8 @@
+quarkus:
+  datasource:
+    jdbc:
+      min-size: 2
+      max-size: 10
+      acquisition-timeout: PT10S
+  hibernate-orm:
+    statistics: false

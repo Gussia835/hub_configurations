@@ -1,0 +1,14 @@
+postgres:
+  url: jdbc:postgresql://postgres_db:5432/itone_db
+  username: itone_user
+  password: postgres
+
+oracle:
+  url: jdbc:oracle:thin:@//itone_oracle:1521/XE
+  password: root
+
+kafka:
+  bootstrap-servers: itone_kafka:29092
+
+liquibase:
+  enabled: true

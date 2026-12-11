@@ -1,0 +1,58 @@
+server:
+  port: 8083
+  shutdown: graceful
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  application:
+    name: app-adapter
+  datasource:
+    url: ${oracle.url:jdbc:oracle:thin:@//itone_oracle:1521/XE}
+    username: ACC_APP_ADAPTER  # ← явно указываем, не из общих
+    password: ${oracle.password:root}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 40
+      minimum-idle: 5
+      connection-timeout: 30000
+  liquibase:
+    change-log: classpath:db/changelog/changelog-main.yaml
+    default-schema: ACC_APP_ADAPTER
+    liquibase-schema: ACC_APP_ADAPTER
+  kafka:
+    bootstrap-servers: ${kafka.bootstrap-servers:itone_kafka:29092}
+    producer:
+      acks: all
+      retries: 3
+    consumer:
+      group-id: app-adapter-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: foodcards.adapter.models
+  configuration:
+    map-underscore-to-camel-case: true
+
+app:
+  kafka:
+    batch-size: 100
+    sleep-time-ms: "5 sec"
+    topic-out-balance: gru.balance.out
+    topic-in-balance: gru.balance.in
+    topic-out-food: gru.food.out
+    topic-in-food: gru.food.in
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: app-adapter

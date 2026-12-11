@@ -1,0 +1,47 @@
+server:
+  port: 90
+  pool-size: 10
+
+temp:
+  merge:
+    interval:
+      seconds: 5
+
+timezone:
+  zone: Europe/Moscow
+
+GeneratorFile:
+  output-dir: out/cards
+
+send:
+  url: http://publisher:666/files
+  chunkSize: 1048576
+
+grpc:
+  host: publisher
+  port: 6666
+
+liquibase:
+  changelog: db/changelog/changelog-master.yaml
+
+db:
+  url: ${postgres.url:jdbc:postgresql://postgres_db:5432/itone_db}
+  username: ${postgres.username:itone_user}
+  password: ${postgres.password:postgres}
+  pool:
+    size: 10
+  connection-timeout: 30000
+  idle-timeout: 600000
+  max-lifetime: 1800000
+  connection-test-query: SELECT 1
+
+dispatcher:
+  url: http://app-dispatcher:8080
+  batch:
+    size: 100
+  sync:
+    interval:
+      seconds: 10
+  request:
+    timeout:
+      seconds: 30
