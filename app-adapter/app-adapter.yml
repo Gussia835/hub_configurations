@@ -9,7 +9,7 @@ spring:
     name: app-adapter
   datasource:
     url: ${oracle.url:jdbc:oracle:thin:@//itone_oracle:1521/XE}
-    username: ACC_APP_ADAPTER  # ← явно указываем, не из общих
+    username: ACC_APP_ADAPTER
     password: ${oracle.password:root}
     driver-class-name: oracle.jdbc.OracleDriver
     hikari:
