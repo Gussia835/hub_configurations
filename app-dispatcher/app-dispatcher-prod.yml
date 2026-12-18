@@ -1,0 +1,4 @@
+app-dispatcher:
+  kafka:
+    concurrency:
+      default: 2

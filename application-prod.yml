@@ -6,3 +6,5 @@ quarkus:
       acquisition-timeout: PT10S
   hibernate-orm:
     statistics: false
+  micrometer:
+    registry-enabled-default: false

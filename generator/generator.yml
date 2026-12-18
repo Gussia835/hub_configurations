@@ -25,9 +25,9 @@ liquibase:
   changelog: db/changelog/changelog-master.yaml
 
 db:
-  url: ${postgres.url:jdbc:postgresql://postgres_db:5432/itone_db}
-  username: ${postgres.username:itone_user}
-  password: ${postgres.password:postgres}
+  url: ${app.datasource.postgres.url}
+  username: ${app.datasource.postgres.username}
+  password: ${app.datasource.postgres.password}
   pool:
     size: 10
   connection-timeout: 30000

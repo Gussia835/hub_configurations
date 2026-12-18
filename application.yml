@@ -1,14 +1,66 @@
-postgres:
-  url: jdbc:postgresql://postgres_db:5432/itone_db
-  username: itone_user
-  password: postgres
+app:
+  datasource:
+    postgres:
+      url: jdbc:postgresql://postgres_db:5432/itone_db
+      username: itone_user
+      password: postgres
+      driver-class-name: org.postgresql.Driver
+    oracle:
+      url: jdbc:oracle:thin:@//itone_oracle:1521/XE
+      password: root
+      driver-class-name: oracle.jdbc.OracleDriver
 
-oracle:
-  url: jdbc:oracle:thin:@//itone_oracle:1521/XE
-  password: root
+  dispatcher:
+    enabled: true
 
 kafka:
   bootstrap-servers: itone_kafka:29092
 
-liquibase:
-  enabled: true
+quarkus:
+  datasource:
+    db-kind: postgresql
+  hibernate-orm:
+    database:
+      generation: none
+    dialect: org.hibernate.dialect.PostgreSQLDialect
+    statistics: false
+  liquibase:
+    migrate-at-start: true
+    change-log: db/changelog/changelog-master.yaml
+  log:
+    file:
+      enabled: true
+      level: INFO
+      format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{2.}] (%t) %s%e%n"
+      rotation:
+        file-suffix: .yyyy-MM-dd
+        max-file-size: 10M
+        max-backup-index: 5
+  micrometer:
+    registry-enabled-default: true
+    enabled: true
+    export:
+      prometheus:
+        enabled: true
+        path: /q/metrics
+    binder:
+      jvm: true
+      system: true
+      http-server:
+        enabled: true
+      kafka:
+        enabled: true
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true

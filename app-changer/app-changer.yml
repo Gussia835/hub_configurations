@@ -1,47 +1,35 @@
 quarkus:
   datasource:
-    db-kind: postgresql
     jdbc:
-      url: ${postgres.url:jdbc:postgresql://postgres_db:5432/itone_db}
-      username: ${postgres.username:itone_user}
-      password: ${postgres.password:postgres}
+      url: ${app.datasource.postgres.url}
+      username: ${app.datasource.postgres.username}
+      password: ${app.datasource.postgres.password}
   hibernate-orm:
-    database:
-      generation: none
-    dialect: org.hibernate.dialect.PostgreSQLDialect
     unsupported-properties:
       "hibernate.default_schema": ACC_APP_CHANGER
   liquibase:
-    migrate-at-start: true
-    change-log: db/changelog/changelog-master.yaml
     default-schema: ACC_APP_CHANGER
     liquibase-schema: ACC_APP_CHANGER
   log:
     file:
-      enabled: true
       path: /work/logs/app-changer.log
-      level: INFO
-      format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{2.}] (%t) %s%e%n"
-      rotation:
-        file-suffix: .yyyy-MM-dd
-        max-file-size: 10M
-        max-backup-index: 5
   rest-client:
     dispatcher-api:
       url: http://app-dispatcher:8080
       scope: jakarta.inject.Singleton
-  micrometer:
-    registry-enabled-default: true
 
-app:
+app-changer:
   dispatcher:
     login: changer_user
     password: secret
   kafka:
-    bootstrap-servers: ${kafka.bootstrap-servers:itone_kafka:29092}
+    bootstrap-servers: ${kafka.bootstrap-servers}
     group-id-prefix: app-changer-group
     auto-offset-reset: earliest
     poll-timeout-ms: 100
+    concurrency:
+      gru-balance: 1
+      default: 1
   node-id: 162
   batch-size: 50
   process:
@@ -50,3 +38,8 @@ app:
     interval: 2s
   stuck-check:
     interval: 5m
+
+management:
+  metrics:
+    tags:
+      application: app-changer
